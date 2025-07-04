@@ -340,6 +340,20 @@ async def subscribe_to_all_market_tickers(callback: Callable[[dict], Any]) -> bo
     stream_name = "!ticker@arr"
     return await ws_manager.subscribe(stream_name, callback)
 
+async def subscribe_to_all_market_mini_tickers(callback: Callable[[dict], Any]) -> bool:
+    """Subscribe to mini-ticker streams for all market pairs.
+    
+    Mini-tickers provide 24hr rolling window statistics with a subset of the full ticker data.
+    
+    Args:
+        callback: Async function to call when market mini-ticker messages are received
+    
+    Returns:
+        True if subscription was successful, False otherwise
+    """
+    stream_name = "!miniTicker@arr"
+    return await ws_manager.subscribe(stream_name, callback)
+
 async def subscribe_to_depth_stream(symbol: str, callback: Callable[[dict], Any], levels: Optional[int] = None, update_speed: Optional[int] = None) -> bool:
     """Subscribe to the depth (order book) stream for a symbol.
     

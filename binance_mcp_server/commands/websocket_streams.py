@@ -287,6 +287,99 @@ def register_websocket_commands(mcp: FastMCP):
         }
     
     @mcp.tool()
+    def subscribe_to_all_market_tickers() -> dict:
+        """Subscribe to real-time ticker updates for all market symbols.
+        
+        Provides 24-hour rolling window ticker statistics for all symbols that changed.
+        This provides comprehensive statistics including price change, volume, high/low prices, etc.
+        Note that only tickers that have changed will be present in the stream.
+        
+        Returns:
+            Dictionary with subscription status and information.
+        """
+        stream_name = "!ticker@arr"
+        
+        # Check if already subscribed
+        if stream_name in active_subscriptions:
+            return {
+                "status": "already_subscribed",
+                "stream": stream_name,
+                "message": "Already subscribed to all market tickers stream"
+            }
+        
+        # Create a queue for this stream's data
+        data_queues[stream_name] = Queue(maxsize=100)
+        
+        # Set up callback function
+        async def callback(data):
+            await handle_stream_message(stream_name, data)
+        
+        # Run the subscription in a background task
+        async def subscribe_task():
+            success = await binance_ws_api.subscribe_to_all_market_tickers(callback)
+            if success:
+                active_subscriptions[stream_name] = {
+                    "type": "all_market_tickers",
+                    "symbols": "all"
+                }
+        
+        # Use create_task for async operations
+        asyncio.create_task(subscribe_task())
+        
+        return {
+            "status": "subscribing",
+            "stream": stream_name,
+            "message": "Subscribing to all market tickers stream"
+        }
+    
+    @mcp.tool()
+    def subscribe_to_all_market_mini_tickers() -> dict:
+        """Subscribe to real-time mini-ticker updates for all market symbols.
+        
+        Provides 24-hour rolling window mini-ticker statistics for all symbols that changed.
+        Mini-tickers contain a subset of the full ticker data, focusing on essential price information.
+        This stream is more lightweight than the full all market tickers stream.
+        Note that only mini-tickers that have changed will be present in the stream.
+        
+        Returns:
+            Dictionary with subscription status and information.
+        """
+        stream_name = "!miniTicker@arr"
+        
+        # Check if already subscribed
+        if stream_name in active_subscriptions:
+            return {
+                "status": "already_subscribed",
+                "stream": stream_name,
+                "message": "Already subscribed to all market mini-tickers stream"
+            }
+        
+        # Create a queue for this stream's data
+        data_queues[stream_name] = Queue(maxsize=100)
+        
+        # Set up callback function
+        async def callback(data):
+            await handle_stream_message(stream_name, data)
+        
+        # Run the subscription in a background task
+        async def subscribe_task():
+            success = await binance_ws_api.subscribe_to_all_market_mini_tickers(callback)
+            if success:
+                active_subscriptions[stream_name] = {
+                    "type": "all_market_mini_tickers", 
+                    "symbols": "all"
+                }
+        
+        # Use create_task for async operations
+        asyncio.create_task(subscribe_task())
+        
+        return {
+            "status": "subscribing",
+            "stream": stream_name,
+            "message": "Subscribing to all market mini-tickers stream"
+        }
+    
+    @mcp.tool()
     def list_active_subscriptions() -> dict:
         """List all active WebSocket stream subscriptions.
         

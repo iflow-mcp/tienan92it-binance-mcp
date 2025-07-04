@@ -166,6 +166,12 @@ This script connects to the server and retrieves various types of market data.
 - **subscribe_to_depth_stream(symbol, levels=10)**: Subscribe to order book updates
   - Example: `subscribe_to_depth_stream(symbol="BTCUSDT", levels=5)`
 
+- **subscribe_to_all_market_tickers()**: Subscribe to ticker updates for all market symbols
+  - Example: `subscribe_to_all_market_tickers()`
+
+- **subscribe_to_all_market_mini_tickers()**: Subscribe to mini-ticker updates for all market symbols
+  - Example: `subscribe_to_all_market_mini_tickers()`
+
 - **list_active_subscriptions()**: List all active WebSocket subscriptions
   - Example: `list_active_subscriptions()`
 

@@ -44,8 +44,8 @@ This document provides a comprehensive summary of the Binance API integration st
 | Ticker Stream | 24hr ticker updates | ✅ Implemented | `subscribe_to_ticker_stream()` in websocket_streams.py |
 | Book Ticker Stream | Best bid/ask updates | ✅ Implemented | `subscribe_to_book_ticker_stream()` in websocket_streams.py |
 | Depth Stream | Order book updates | ✅ Implemented | `subscribe_to_depth_stream()` in websocket_streams.py |
-| All Market Tickers | All symbols ticker | ❌ Not Implemented | - |
-| All Market Mini-Tickers | All symbols mini ticker | ❌ Not Implemented | - |
+| All Market Tickers | All symbols ticker | ✅ Implemented | `subscribe_to_all_market_tickers()` in websocket_streams.py |
+| All Market Mini-Tickers | All symbols mini ticker | ✅ Implemented | `subscribe_to_all_market_mini_tickers()` in websocket_streams.py |
 | User Data Stream | Account/order updates | ❌ Not Implemented | - |
 
 ## Recent Additions
